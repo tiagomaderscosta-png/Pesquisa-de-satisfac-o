@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa de Satisfação - Ótica Mondadori</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 700px; background: #fff; margin: 0 auto; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-top: 5px solid #002d62; }
+        h2 { color: #002d62; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; margin-top: 0; text-align: center; font-size: 22px; }
+        h3 { color: #fff; background: #002d62; padding: 8px 12px; border-radius: 4px; font-size: 15px; margin-top: 22px; border-left: 5px solid #ffc107; }
+        .intro-text { background-color: #e3f2fd; border-left: 4px solid #002d62; padding: 12px; margin-bottom: 15px; border-radius: 4px; font-size: 14px; line-height: 1.5; color: #01579b; }
+        .brinde-box { background-color: #e9ecef; border: 1px dashed #002d62; padding: 10px; text-align: center; border-radius: 5px; margin-bottom: 20px; font-weight: bold; color: #002d62; font-size: 14px; }
+        .form-group { margin-bottom: 15px; }
+        .row { display: flex; gap: 15px; }
+        .col { flex: 1; }
+        label { font-weight: bold; display: block; margin-bottom: 6px; font-size: 14px; }
+        .radio-group { display: flex; flex-direction: column; gap: 6px; }
+        .radio-item { display: flex; align-items: center; gap: 10px; background: #f8f9fa; padding: 10px; border-radius: 4px; cursor: pointer; transition: 0.15s; border: 1px solid #e9ecef; font-size: 14px; }
+        .radio-item:hover { background: #e9ecef; }
+        .check-group { display: flex; flex-direction: column; gap: 8px; padding: 5px; }
+        .check-item { display: flex; align-items: center; gap: 12px; font-size: 14px; cursor: pointer; }
+        input[type="radio"], input[type="checkbox"] { transform: scale(1.1); cursor: pointer; }
+        select, input[type="text"], textarea { width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+        textarea { resize: vertical; font-family: Arial, sans-serif; }
+        button { background-color: #28a745; color: white; border: none; padding: 12px 20px; font-size: 15px; border-radius: 4px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 20px; transition: 0.2s; }
+        button:hover { background-color: #218838; }
+        
+        /* Estilização dos blocos de resultado por cor */
+        #resultado-box { margin-top: 22px; padding: 25px; border-radius: 8px; display: none; text-align: center; font-size: 18px; font-weight: bold; color: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .cor-verde { background-color: #28a745; border: 2px solid #1e7e34; }
+        .cor-amarelo { background-color: #ffc107; border: 2px solid #d39e00; color: #212529 !important; }
+        .cor-vermelho { background-color: #dc3545; border: 2px solid #bd2130; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Ótica Mondadori - Pesquisa de Satisfação</h2>
+    
+    <div class="intro-text">
+        Olá! Esta pesquisa tem o objetivo de avaliar sua experiência recente conosco. Nosso maior interesse é <strong>sempre melhor atendê-lo</strong> e aprimorar nossos processos técnicos e comerciais.
+    </div>
+
+    <div class="brinde-box">🎁 Lembrete: Sua avaliação vale um brinde exclusivo de nossa ótica!</div>
+    
+    <div class="row">
+        <div class="col class="form-group"">
+            <label>Nome do Cliente:</label>
+            <input type="text" id="nomeCliente" placeholder="Ex: João da Silva">
+        </div>
+        <div class="col class="form-group"">
+            <label>Loja de Origem:</label>
+            <select id="lojaOrigem">
+                <option value="">Selecione a Filial...</option>
+                <option value="Palhoça">Palhoça</option>
+                <option value="Forquilhas">Forquilhas</option>
+                <option value="Lisboa">Lisboa</option>
+                <option value="Bela Vista">Bela Vista</option>
+                <option value="Ingleses">Ingleses</option>
+                <option value="Campeche">Campeche</option>
+                <option value="Kobrasol">Kobrasol</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row" style="margin-top: 10px;">
+        <div class="col class="form-group"">
+            <label>Tipo de Lente Adquirida:</label>
+            <select id="tipoProduto">
+                <option value="vs">Visão Simples (V.S)</option>
+                <option value="multifocal">Multifocal</option>
+            </select>
+        </div>
+        <div class="col class="form-group"">
+            <label>Adquiriu Armação?</label>
+            <select id="comprouArmacao">
+                <option value="sim">Sim (Óculos Completo)</option>
+                <option value="nao">Não (Apenas Lentes)</option>
+            </select>
+        </div>
+    </div>
+
+    <h3>1. Jornada do Cliente</h3>
+    <div class="form-group">
+        <label>Como você avalia nossa recepção, atendimento e entrega na loja?</label>
+        <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="jornada" value="excelente"> Excelente: Atendimento acolhedor, ágil e impecável.</label>
+            <label class="radio-item"><input type="radio" name="jornada" value="regular"> Regular: Atendimento padrão, mas sem diferenciais.</label>
+            <label class="radio-item"><input type="radio" name="jornada" value="ruim"> Ruim: Falhas na cordialidade, lentidão ou desorganização.</label>
+        </div>
+    </div>
+
+    <h3>2. Condição de Pagamento e Parcelamento</h3>
+    <div class="form-group">
+        <label>O parcelamento e as condições financeiras atenderam suas necessidades?</label>
+        <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="pagamento" value="adequada"> Adequada: Parcelas equilibradas e ideais para meu orçamento.</label>
+            <label class="radio-item"><input type="radio" name="pagamento" value="poucas_parcelas"> Poucas Parcelas: Condições boas, mas precisava de mais parcelas para ficar confortável.</label>
+            <label class="radio-item"><input type="radio" name="pagamento" value="pesado"> Inadequada: O valor da parcela pesou além do planejado.</label>
+        </div>
+    </div>
+
+    <h3>3. Cumprimento do Prazo de Entrega</h3>
+    <div class="form-group">
+        <label>Seu óculos foi entregue dentro do combinado?</label>
+        <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="prazo" value="no_prazo" onclick="toggleImprevisto(false)"> Sim, entregue rigorosamente no prazo (or antes).</label>
+            <label class="radio-item"><input type="radio" name="prazo" value="atrasou" onclick="toggleImprevisto(false)"> Não, houve atraso na entrega final.</label>
+            <label class="radio-item"><input type="radio" name="prazo" value="imprevisto" onclick="toggleImprevisto(true)"> Ocorreu um imprevisto durante o processo.</label>
+        </div>
+    </div>
+    <div class="form-group" id="campo-imprevisto" style="display: none; padding-left: 15px;">
+        <label>Qual foi o imprevisto relatado?</label>
+        <input type="text" id="qualImprevisto" placeholder="Ex: Quebra no laboratório, erro de montagem, atraso do fornecedor...">
+    </div>
+
+    <h3>4. Orientações e Documentos do Recebimento</h3>
+    <div class="form-group">
+        <label>Marque abaixo tudo o que foi entregue ou explicado para você:</label>
+        <div class="check-group">
+            <label class="check-item"><input type="checkbox" id="orienta_docs"> Entrega de todos os Documentos (Nota Fiscal, receita, etc.)</label>
+            <label class="check-item"><input type="checkbox" id="orienta_certificados"> Entrega e explicação dos Certificados de Garantia das lentes</label>
+            <label class="check-item"><input type="checkbox" id="orienta_cartao"> Entrega e explicação do Cartão de Indicação</label>
+            <label class="check-item"><input type="checkbox" id="orienta_cuidados"> Explicação sobre cuidados diários e higienização correta</label>
+            <label class="check-item"><input type="checkbox" id="orienta_seguro"> Explicação sobre o Seguro dos óculos</label>
+            <label class="check-item"><input type="checkbox" id="orienta_passo"> Explicação sobre o passo a passo de adaptação</label>
+        </div>
+    </div>
+
+    <h3>5. Adaptação</h3>
+    <div class="form-group">
+        <label>Como está sendo o uso e a visão com o novo óculos?</label>
+        <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="adaptacao" value="adaptado"> Totalmente adaptado, enxergando muito bem.</label>
+            <label class="radio-item"><input type="radio" name="adaptacao" value="processo"> Ainda em processo de adaptação (leve desconforto normal).</label>
+            <label class="radio-item"><input type="radio" name="adaptacao" value="nao_adaptou"> Não se adaptou, muita dificuldade visual ou dor.</label>
+        </div>
+    </div>
+
+    <h3>6. Índice de Recomendação (NPS)</h3>
+    <div class="form-group">
+        <label>Você indicaria a Ótica Mondadori para amigos ou familiares?</label>
+        <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="indicacao" value="nota_alta"> Sim, com certeza! (Nota 9 ou 10)</label>
+            <label class="radio-item"><input type="radio" name="indicacao" value="nota_media"> Talvez recomendaria. (Nota 7 ou 8)</label>
+            <label class="radio-item"><input type="radio" name="indicacao" value="nota_baixa"> Não recomendaria / Teve problemas. (Nota 0 a 6)</label>
+        </div>
+    </div>
+
+    <h3>7. Campo Livre</h3>
+    <div class="form-group">
+        <label>Observação, Elogio ou Dúvida Pendente:</label>
+        <textarea id="obsCliente" rows="3" placeholder="Insira comentários adicionais recolhidos durante a ligação..."></textarea>
+    </div>
+
+    <button onclick="gerarResultado()">GERAR CLASSIFICAÇÃO DA JORNADA</button>
+
+    <div id="resultado-box"></div>
+</div>
+
+<script>
+function toggleImprevisto(show) {
+    document.getElementById('campo-imprevisto').style.display = show ? 'block' : 'none';
+}
+
+function gerarResultado() {
+    const nome = document.getElementById('nomeCliente').value || "Cliente";
+    const loja = document.getElementById('lojaOrigem').value || "Mondadori";
+    const indicacao = document.querySelector('input[name="indicacao"]:checked')?.value;
+
+    const box = document.getElementById('resultado-box');
+    
+    if (!indicacao) {
+        alert("Por favor, selecione uma nota no Índice de Recomendação (Questão 6) antes de gerar o resultado.");
+        return;
+    }
+
+    // Reseta classes antigas
+    box.className = "";
+
+    // Lógica direta baseada na nota de indicação
+    if (indicacao === 'nota_alta') {
+        box.className = "cor-verde";
+        box.innerHTML = `🟢 CLIENTE PROMOTOR (Nota 9-10)<br><span style="font-size:14px; font-weight:normal;">Jornada de Excelência - Encaminhar link de avaliação da unidade ${loja} e liberar o Brinde!</span>`;
+    } else if (indicacao === 'nota_media') {
+        box.className = "cor-amarelo";
+        box.innerHTML = `🟡 CLIENTE NEUTRO (Nota 7-8)<br><span style="font-size:14px; font-weight:normal;">Atenção Operacional - Necessita de monitoramento da filial ${loja} para ajuste de processos ou pendências.</span>`;
+    } else {
+        box.className = "cor-vermelho";
+        box.innerHTML = `🔴 CLIENTE DETRATOR (Nota 0-6)<br><span style="font-size:14px; font-weight:normal;">Risco de Atrito Crítico - Acionar a gerência da unidade ${loja} imediatamente para reversão do caso técnico ou comercial.</span>`;
+    }
+
+    box.style.display = "block";
+}
+</script>
+
+</body>
+</html>
